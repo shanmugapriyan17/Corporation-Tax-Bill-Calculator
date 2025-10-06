@@ -1,0 +1,166 @@
+/* src/index.css
+   Dark theme using your palette
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+  --bg: #212121;
+  --panel: #262e3b;
+  --surface: #1f1f1f;
+  --text: #ffffff;
+  --muted: #a9abb3;
+  --red: #c41e3a;
+  --red-light: #ff4d4d;
+  --round: 14px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.6);
+  --glass: rgba(255,255,255,0.03);
+}
+*{
+  font-family: "Poppins", sans-serif;
+}
+
+/* Reset / base */
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; margin: 0; background: var(--bg); color: var(--text); }
+
+
+/* Page container */
+.page-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+/* Card */
+.tax-container {
+  width: 100%;
+  max-width: 980px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--round);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.header h1 {
+  margin: 0;
+  color: var(--red-light);
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+.header p { margin: 6px 0 0 0; color: var(--muted); font-size: 13px; }
+
+/* Layout: responsive grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 920px) {
+  .grid { grid-template-columns: 420px 1fr; }
+}
+
+/* Inputs panel */
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="date"] {
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+.field input::placeholder { color: rgba(255,255,255,0.35); }
+.field input:focus { box-shadow: 0 0 0 3px rgba(196,30,58,0.12); }
+
+/* two-col row inside inputs */
+.row-two { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .row-two { grid-template-columns: 1fr 1fr; } }
+
+/* Buttons */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--red);
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+.btn.secondary { background: transparent; border: 1px solid rgba(255,255,255,0.06); color: var(--text); font-weight: 600; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Results column */
+.results {
+  display: grid;
+  gap: 12px;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.kv {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.kv .label { color: var(--muted); font-size: 13px; }
+.kv .value { text-align: right; font-weight: 600; }
+
+/* bold row */
+.kv.bold .value { font-size: 18px; font-weight: 800; }
+.kv.small { font-size: 13px; color: var(--muted); }
+
+/* messages */
+.error { color: var(--red-light); font-weight: 700; margin-top: 8px; text-align: center; }
+.hint { color: var(--muted); font-size: 13px; }
+
+/* footer / notes */
+.notes { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.notes ul { margin: 6px 0 0 18px; }
+
+/* small responsive tweaks */
+@media (max-width: 520px) {
+  .tax-container { padding: 14px; }
+  .header h1 { font-size: 18px; }
+  .btn { padding: 10px; font-size: 14px; }
+}
